@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "start with the positive integers in order",
+      "id": "start",
+      "lean_fragment": "(fun i => i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "at step n",
+      "id": "index",
+      "lean_fragment": "let n := t + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where k is the integer as position n+1",
+      "id": "neighbor",
+      "lean_fragment": "old (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "positions n and n+k",
+      "id": "destination",
+      "lean_fragment": "let dest := n + old (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "swap the integers in positions n and n+k",
+      "id": "swap",
+      "lean_fragment": "if i = n then old dest else if i = dest then old n else old i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the resulting integer in position n is a(n)",
+      "id": "read",
+      "lean_fragment": "rightArrangement n n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) != n for all n >= 1",
+      "id": "never",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → rightOutput n ≠ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-0fa1e64401949ae8ecf2eb2db76e281cf0c15126",
+  "reading": {
+    "en": {
+      "contribution": "This establishes a restriction on individual outputs that is independent of whether every integer eventually occurs.",
+      "credit": "Eddie Lin Rui stated and proved the absence of fixed points in the original entry.",
+      "motivation": "Can the number that originally occupied a position be there when that position is settled?",
+      "statement": "Start with the positive integers in order, with positions numbered from $1$. At step $n=1,2,\\ldots$, read the value $k$ in position $n+1$, then swap the values in positions $n$ and $n+k$. Let $a(n)$ be the value in position $n$ immediately after the swap. Then $a(n)\\ne n$ for every positive integer $n$.",
+      "title": "The Swap Right sequence has no fixed points"
+    },
+    "zh": {
+      "contribution": "这一结论限制了每一步的输出，无需假设所有整数最终都出现。",
+      "credit": "Eddie Lin Rui 在原条目中提出并证明了数列没有不动点。",
+      "motivation": "当某个位置的输出确定时，原本排在这里的数还有可能在这里吗？",
+      "statement": "把正整数按从小到大的顺序排成一列，位置从 $1$ 起编号。依次对 $n=1,2,\\ldots$ 操作。先读取位置 $n+1$ 上的数 $k$，再交换位置 $n$ 和 $n+k$ 上的数。记交换后位置 $n$ 上的数为 $a(n)$。对每个正整数 $n$ 都有 $a(n)\\ne n$。",
+      "title": "向右交换数列没有不动点"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-222356-EA93-SwapRightHasNoFixedPoints",
+  "review_scope": {
+    "boundary_cases": "This includes the first swap and does not assume surjectivity. It compares the output with the index, not with the previous value at that index.",
+    "correspondence": {
+      "conclusion": "The output at any positive index differs from that index.",
+      "correspondence": "The initial function returns its input. At recursion index t the next position is t plus one. The value at its right neighbor in the old arrangement sets the destination. Both branches read from the same old arrangement and all other positions keep their values. Applying the arrangement after n updates at index n gives the output. Zero is unused. This includes the first swap and does not assume surjectivity. It compares the output with the index, not with the previous value at that index.",
+      "definitions": "Each step acts on the arrangement left by the preceding one. In particular $k$ is read before the current swap. Only the two indicated entries are exchanged.",
+      "hypotheses": "No additional hypotheses.",
+      "reviewer": "site-review-H-okvGx5zlUN4AY37u4mfQfrP81fBpk_VwbPGmMVf8s",
+      "scope": "This includes the first swap and does not assume surjectivity. It compares the output with the index, not with the previous value at that index.",
+      "source_statement": "Start with the positive integers in order, with positions numbered from $1$. At step $n=1,2,\\ldots$, read the value $k$ in position $n+1$, then swap the values in positions $n$ and $n+k$. Let $a(n)$ be the value in position $n$ immediately after the swap. Then $a(n)\\ne n$ for every positive integer $n$."
+    },
+    "dependencies": "The update is defined by natural recursion without any assumption about convergence. The finite data use finite sets, images and cardinalities.",
+    "domains": "Each step acts on the arrangement left by the preceding one. In particular $k$ is read before the current swap. Only the two indicated entries are exchanged.",
+    "nonvacuity": "The recursion defines an arrangement at every finite step. The first three outputs are three, one and seven.",
+    "preparer": "site-publication-0fa1e64401949ae8ecf2eb2db76e281cf0c15126",
+    "reviewer": "site-review-H-okvGx5zlUN4AY37u4mfQfrP81fBpk_VwbPGmMVf8s",
+    "source_sha256": "b814a068e8f51bb43af1575e9db5c2d35f2de94d63ddfdc6cd91596faf423fee",
+    "target_digest": "2bf18df1ea639965c0daaf0dca8583225f7313806696d4f643196dcf9724e816"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eddie Lin Rui"
+    ],
+    "locator": "OEIS A402410, revision twenty-one, lines 5 and 7, the swap rule and the assertion about fixed points",
+    "path": "README.md",
+    "prior_credit": "Eddie Lin Rui stated and proved the absence of fixed points in the original entry.",
+    "revision": "0fa1e64401949ae8ecf2eb2db76e281cf0c15126",
+    "sha256": "b814a068e8f51bb43af1575e9db5c2d35f2de94d63ddfdc6cd91596faf423fee"
+  },
+  "source_digest": "b814a068e8f51bb43af1575e9db5c2d35f2de94d63ddfdc6cd91596faf423fee",
+  "sources": {
+    "README.md": {
+      "sha256": "b814a068e8f51bb43af1575e9db5c2d35f2de94d63ddfdc6cd91596faf423fee"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Basic\n\ndef rightArrangement : ℕ → ℕ → ℕ :=\n  Nat.rec (motive := fun _ => ℕ → ℕ) (fun i => i) (fun t old i =>\n    let n := t + 1\n    let dest := n + old (n + 1)\n    if i = n then old dest else if i = dest then old n else old i)\n\ndef rightOutput (n : ℕ) : ℕ := rightArrangement n n\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → rightOutput n ≠ n\n",
+    "state": "preparing",
+    "target_digest": "2bf18df1ea639965c0daaf0dca8583225f7313806696d4f643196dcf9724e816"
+  },
+  "target_id": "proposition"
+}
