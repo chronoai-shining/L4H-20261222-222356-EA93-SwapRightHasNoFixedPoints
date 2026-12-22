@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261222-222356-EA93-SwapRightHasNoFixedPoints",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "2bf18df1ea639965c0daaf0dca8583225f7313806696d4f643196dcf9724e816",
+      "source": {
+        "revision": "0fa1e64401949ae8ecf2eb2db76e281cf0c15126",
+        "path": "README.md",
+        "sha256": "b814a068e8f51bb43af1575e9db5c2d35f2de94d63ddfdc6cd91596faf423fee",
+        "authors": [
+          "Eddie Lin Rui"
+        ],
+        "locator": "OEIS A402410, revision twenty-one, lines 5 and 7, the swap rule and the assertion about fixed points",
+        "prior_credit": "Eddie Lin Rui stated and proved the absence of fixed points in the original entry."
+      },
+      "reading": {
+        "en": {
+          "statement": "Start with the positive integers in order, with positions numbered from $1$. At step $n=1,2,\\ldots$, read the value $k$ in position $n+1$, then swap the values in positions $n$ and $n+k$. Let $a(n)$ be the value in position $n$ immediately after the swap. Then $a(n)\\ne n$ for every positive integer $n$.",
+          "title": "The Swap Right sequence has no fixed points",
+          "value": "This establishes a restriction on individual outputs that is independent of whether every integer eventually occurs."
+        },
+        "zh": {
+          "statement": "把正整数按从小到大的顺序排成一列，位置从 $1$ 起编号。依次对 $n=1,2,\\ldots$ 操作。先读取位置 $n+1$ 上的数 $k$，再交换位置 $n$ 和 $n+k$ 上的数。记交换后位置 $n$ 上的数为 $a(n)$。对每个正整数 $n$ 都有 $a(n)\\ne n$。",
+          "title": "向右交换数列没有不动点",
+          "value": "这一结论限制了每一步的输出，无需假设所有整数最终都出现。"
+        }
+      }
+    }
+  }
 }
